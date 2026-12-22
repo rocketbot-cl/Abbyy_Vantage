@@ -37,6 +37,10 @@ from abbyy_Vantage_Obj import Abbyy_Vantage_Obj
 global abbyy_I
 
 module = GetParams("module")
+timeout_opcional = GetParams("timeout_opcional")
+
+if "abbyy_I" in globals():
+    abbyy_I.timeout_opcional = timeout_opcional
 
 try:
 
@@ -45,7 +49,7 @@ try:
         username = GetParams("username")
         password = GetParams("password")
         
-        abbyy_I = Abbyy_Vantage_Obj(username, password)
+        abbyy_I = Abbyy_Vantage_Obj(username, password, timeout_opcional=timeout_opcional)
 
         abbyy_I.requestToken()
 
